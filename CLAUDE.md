@@ -5,7 +5,7 @@ Local Path of Exile 2 toolkit for Derek: browser UI (second monitor) to manage i
 ## Stack
 - Backend: Python 3.13, FastAPI, official `mcp` SDK v2 (`mcp.server.mcpserver.MCPServer`; v1 `FastMCP` imports fail). uv, ruff, pyright strict, pytest. `backend/`
 - Frontend: React 19 + Vite + TypeScript 6 (pinned <6.1 until typescript-eslint supports TS 7), ESLint strict-type-checked, Prettier, Vitest, lucide-react icons. `frontend/`
-- Commands: setup `python scripts/setup.py`; check `python scripts/check.py` (= CI, Windows + Linux). Run: see docs/DEVELOPMENT.md.
+- Commands: setup `uv run scripts/setup.py`; check `uv run scripts/check.py` (= CI, Windows + Linux). Run: see docs/DEVELOPMENT.md.
 
 ## Project hard rules
 - Game files are the integration surface. Write only inside the PoE2 documents folder (`game_paths.py`), never the install dir. Never overwrite a user file without keeping a backup copy.

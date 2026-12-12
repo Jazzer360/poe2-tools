@@ -12,7 +12,7 @@ Status: loot filter manager works; builds/gems/coaching in progress. Roadmap: [d
 Requires [uv](https://docs.astral.sh/uv/) and Node 22.
 
 ```
-python scripts/setup.py
+uv run scripts/setup.py
 cd frontend && npm run build
 cd ../backend && uv run poe2-tools serve
 ```
