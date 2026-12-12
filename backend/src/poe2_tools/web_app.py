@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from poe2_tools import __version__
-from poe2_tools.filter_files import FilterFileInfo, list_filter_files
+from poe2_tools.filters.files import FilterFileInfo, list_filter_files
 from poe2_tools.game_paths import GamePaths, resolve_game_paths
 
 FRONTEND_DIST_DIR = Path(__file__).resolve().parents[3] / "frontend" / "dist"

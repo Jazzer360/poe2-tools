@@ -1,0 +1,141 @@
+# Excerpt of NeverSink's Indepth Loot Filter for PoE2 v1.0.0a (1-REGULAR), MIT License, Copyright (c) 2026 NeverSink.
+# https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2
+#   [3705] Show All unknown Section
+
+#===============================================================================================================
+# [[0100]] Gold
+#===============================================================================================================
+# !! Waypoint c0.start : "Start - Override ALL rules" : "Gold"
+
+Show # %D7 $type->gold $tier->stack3 !gold_pilehuge
+	StackSize >= 5000
+	BaseType == "Gold"
+	SetFontSize 40
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 20 20 0 255
+	PlayEffect Orange
+	MinimapIcon 1 Yellow Cross
+
+Show # %D6 $type->gold $tier->stack2 !gold_pilelarge
+	StackSize >= 2000
+	BaseType == "Gold"
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+	MinimapIcon 1 White Cross
+
+Show # %D5 $type->gold $tier->stack1 !gold_pilemedium
+	StackSize >= 650
+	BaseType == "Gold"
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+
+Show # %D6 $type->gold $tier->stackxl1lvl !gold_pilelarge
+	StackSize >= 500
+	BaseType == "Gold"
+	AreaLevel <= 24
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+	MinimapIcon 1 White Cross
+
+Show # %D6 $type->gold $tier->stackxl2lvl !gold_pilelarge
+	StackSize >= 1000
+	BaseType == "Gold"
+	AreaLevel <= 64
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+	MinimapIcon 1 White Cross
+
+Show # %D5 $type->gold $tier->stack1lvl !gold_pilemedium
+	StackSize >= 100
+	BaseType == "Gold"
+	AreaLevel <= 16
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+
+Show # %D5 $type->gold $tier->stack2lvl !gold_pilemedium
+	StackSize >= 250
+	BaseType == "Gold"
+	AreaLevel <= 34
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+
+Show # %D5 $type->gold $tier->stack3lvl !gold_pilemedium
+	StackSize >= 400
+	BaseType == "Gold"
+	AreaLevel <= 64
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	PlayEffect Orange Temp
+
+Show # %H3 $type->gold $tier->any !gold_pilesmall
+	BaseType == "Gold"
+	SetTextColor 180 180 180
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 20 20 0 180
+#===============================================================================================================
+# [[0500]] Rare Item Decorators
+#===============================================================================================================
+# !! Waypoint c3.rare.decorator.all : "Normal-Rare items - including visual decorators" : "Technical"
+
+Show # $type->decorators->rareeg $tier->basicraredecorator !utility_basicraredecorator
+	Rarity Rare
+	AreaLevel >= 65
+	SetBorderColor 0 0 0 255
+	Continue
+
+#Show # $type->decorators->rareeg $tier->largerares !gear_unstyled
+#	Width >= 2
+#	Height >= 3
+#	Rarity Rare
+#	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+#	AreaLevel >= 65
+#	Continue
+
+#Show # $type->decorators->rareeg $tier->mediumrares1 !gear_unstyled
+#	Width 1
+#	Height >= 3
+#	Rarity Rare
+#	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+#	AreaLevel >= 65
+#	Continue
+
+#Show # $type->decorators->rareeg $tier->mediumrares2 !gear_unstyled
+Show # %H6 $type->specialcurrency->wombgifts $tier->c !currency_c
+	Class == "Wombgifts"
+	BaseType == "Banded Wombgift" "Lavish Wombgift" "Ornate Wombgift" "Signet Wombgift"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
+
+#Show # %H5 $type->specialcurrency->wombgifts $tier->d !currency_d
+#	Class == "Wombgifts"
+#	SetFontSize 40
+#	SetTextColor 0 0 0 255
+#	SetBorderColor 0 0 0 255
+#	SetBackgroundColor 240 180 100 255
+#	PlayAlertSound 2 300
+#	PlayEffect White
+#	MinimapIcon 2 White Circle
+
+Hide # $type->specialcurrency->wombgifts $tier->exhide !utility_minimize
+	Class == "Wombgifts"
+	BaseType == "Banded Wombgift" "Lavish Wombgift" "Ornate Wombgift" "Revelatory Wombgift" "Signet Wombgift"
+	SetFontSize 18
+	SetBackgroundColor 20 20 0 0
+
+Show # $type->specialcurrency->wombgifts $tier->restex !utility_unknownitem
+	Class == "Wombgifts"
+	SetFontSize 45
+	SetTextColor 0 255 255 255
+	SetBorderColor 0 255 255 255

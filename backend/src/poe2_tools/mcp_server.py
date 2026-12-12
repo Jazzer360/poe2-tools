@@ -2,7 +2,7 @@
 
 from mcp.server.mcpserver import MCPServer
 
-from poe2_tools.filter_files import FilterFileInfo, list_filter_files
+from poe2_tools.filters.files import FilterFileInfo, list_filter_files
 from poe2_tools.game_paths import resolve_game_paths
 
 server = MCPServer(
