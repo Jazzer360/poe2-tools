@@ -15,7 +15,11 @@ Prereqs: Python 3.13 via [uv](https://docs.astral.sh/uv/), Node 22 (`frontend/.n
 - `frontend/src/` — React UI.
 - `scripts/` — setup/check, cross-platform Python.
 
+## API types
+Frontend types come from the backend's OpenAPI schema: `cd frontend && npm run gen:api` (regenerates `src/api-schema.ts`). The check fails if it is stale — rerun after changing API models.
+
 ## Config
+- `POE2_TOOLS_DATA_DIR`: toolkit data dir (default per-OS user data dir).
 - `POE2_DOCUMENTS_DIR`: override the game documents folder (default `~/Documents/My Games/Path of Exile 2`; set it if Documents is redirected, e.g. OneDrive).
 
 ## Tests

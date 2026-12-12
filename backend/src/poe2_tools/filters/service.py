@@ -8,7 +8,7 @@ import httpx
 from pydantic import BaseModel
 
 from poe2_tools.filters.catalog import TierEntry, build_catalog
-from poe2_tools.filters.model import parse_filter
+from poe2_tools.filters.model import Visibility, parse_filter
 from poe2_tools.filters.neversink import parse_version, read_cached_base, refresh_cached_base
 from poe2_tools.filters.overrides import ApplyReport, TierOverride, apply_overrides
 from poe2_tools.filters.project import FilterProject, generate_filter, load_project, save_project, write_filter
@@ -27,7 +27,7 @@ class TierView(TierEntry):
     """Catalog entry with override state. Fields describe the effective (overridden) block."""
 
     overridden: bool
-    base_visibility: str
+    base_visibility: Visibility
 
 
 class WriteResult(BaseModel):
@@ -87,7 +87,7 @@ class FilterService:
         """Effective tiers; `search` filters case-insensitively on key, section and conditions."""
         project = self.project()
         base_document = parse_filter(self._base_text(project))
-        base_visibility = {entry.key: entry.visibility for entry in build_catalog(base_document)}
+        base_visibility: dict[str, Visibility] = {entry.key: entry.visibility for entry in build_catalog(base_document)}
         effective_document, _ = apply_overrides(base_document, project.overrides)
         overridden_keys = {override.key for override in project.overrides.overrides}
         needle = search.lower() if search else None

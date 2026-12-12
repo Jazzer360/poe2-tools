@@ -3,13 +3,17 @@
 Single source of open work. Order = priority.
 
 ## M1 — Loot filter manager
-- [ ] Filter parser: blocks (Show/Hide/Minimal), conditions, actions, NeverSink header tags (`$type`, `$tier`, `%D`, `!style`), round-trip exact.
-- [ ] Fetch NeverSink PoE2 release (strictness + style variants) into a local cache with version stamp.
-- [ ] Override model (JSON): per `$type/$tier` → show/hide, font size, colours, sound, minimap icon, beam. Custom prepended blocks.
-- [ ] Generator: base + overrides → `PoE2Tools-<strictness>.filter` in documents folder, backup of previous output. Tell user to press Options > Game > Filters refresh.
-- [ ] UI: pick base strictness; browse sections/tiers with sample styling preview; toggle/restyle; diff vs base; one-click write.
-- [ ] MCP tools: list tiers, apply override, regenerate (so Claude can do "hide white bases after act 3").
-- [ ] Verify unconfirmed keywords (Minimal, Import, CustomAlertSound) against in-game behaviour.
+- [x] Filter parser (byte-exact round trip; NeverSink tags) — `filters/model.py`
+- [x] NeverSink download + cache (strictness × DEFAULT/DARKMODE)
+- [x] Overrides per `type_path/tier`: visibility, font size, colours, sound, minimap icon, beam, remove actions
+- [x] Generate + write `PoE2Tools.filter` with backup
+- [x] UI: strictness/style, sections, search, label preview, hide toggle, style editor, write
+- [x] MCP tools: find_filter_tiers, set/clear_filter_tier_override, write_item_filter
+- [ ] Custom user blocks (prepended rules with own conditions, e.g. "show Sapphire Rings ilvl 82+").
+- [ ] Per-class/BaseType overrides inside a tier (split a tier).
+- [ ] Show NeverSink's commented-out (disabled) tiers and allow enabling them.
+- [ ] Verify in game: refresh-button path, Minimal/Import/CustomAlertSound support, font-size range.
+- [ ] Preview: play alert sound ids; render minimap icon/beam in preview.
 
 ## M2 — Builds & passive tree
 - [ ] Script to fetch `grindinggear/poe2-skilltree-export` data.json (pinned tag) into cache.

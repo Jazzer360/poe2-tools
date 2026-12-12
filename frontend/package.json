@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:api": "uv run --directory ../backend poe2-tools openapi ../frontend/openapi.json && openapi-typescript openapi.json -o src/api-schema.ts && prettier --write src/api-schema.ts"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
@@ -30,6 +31,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "jiti": "^2.7.0",
     "jsdom": "^31.2.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.2",
     "typescript": "~6.0",
     "typescript-eslint": "^8.75.0",
@@ -38,5 +40,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

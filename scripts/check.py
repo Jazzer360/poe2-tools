@@ -14,6 +14,8 @@ STEPS: list[tuple[list[str], Path]] = [
     (["uv", "run", "--locked", "ruff", "check", "."], BACKEND),
     (["uv", "run", "--locked", "pyright"], BACKEND),
     (["uv", "run", "--locked", "pytest", "-m", "not local"], BACKEND),
+    (["npm", "run", "gen:api"], FRONTEND),
+    (["git", "diff", "--exit-code", "--", "frontend/src/api-schema.ts"], REPO_ROOT),
     (["npm", "run", "format:check"], FRONTEND),
     (["npm", "run", "lint"], FRONTEND),
     (["npm", "run", "typecheck"], FRONTEND),
