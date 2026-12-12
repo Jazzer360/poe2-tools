@@ -4,6 +4,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from platformdirs import user_documents_dir
+
 DOCUMENTS_OVERRIDE_ENV = "POE2_DOCUMENTS_DIR"
 
 
@@ -24,10 +26,13 @@ class GamePaths:
         return self.documents_dir / "BuildPlanner"
 
 
-def default_documents_dir(home: Path | None = None) -> Path:
-    """Default PoE2 documents folder: ~/Documents/My Games/Path of Exile 2."""
-    base_home = home if home is not None else Path.home()
-    return base_home / "Documents" / "My Games" / "Path of Exile 2"
+def default_documents_dir(documents: Path | None = None) -> Path:
+    """PoE2 folder inside Documents: <Documents>/My Games/Path of Exile 2.
+
+    Documents comes from the OS (Windows Known Folder), so OneDrive-redirected Documents works.
+    """
+    base_documents = documents if documents is not None else Path(user_documents_dir())
+    return base_documents / "My Games" / "Path of Exile 2"
 
 
 def resolve_game_paths(environment: dict[str, str] | None = None) -> GamePaths:

@@ -16,7 +16,7 @@ uv run scripts/setup.py
 cd frontend && npm run build
 cd ../backend && uv run poe2-tools serve
 ```
-Open http://127.0.0.1:8765. If your Documents folder is redirected (OneDrive), set `POE2_DOCUMENTS_DIR` to your `.../My Games/Path of Exile 2` folder.
+Open http://127.0.0.1:8765. The game folder is found via the OS Documents folder (OneDrive redirection included); set `POE2_DOCUMENTS_DIR` to override.
 
 In game: Options > Game > Item Filter > select `PoE2Tools`, and press the refresh button after each write.
 

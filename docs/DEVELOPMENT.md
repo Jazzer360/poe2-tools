@@ -20,7 +20,7 @@ Frontend types come from the backend's OpenAPI schema: `cd frontend && npm run g
 
 ## Config
 - `POE2_TOOLS_DATA_DIR`: toolkit data dir (default per-OS user data dir).
-- `POE2_DOCUMENTS_DIR`: override the game documents folder (default `~/Documents/My Games/Path of Exile 2`; set it if Documents is redirected, e.g. OneDrive).
+- `POE2_DOCUMENTS_DIR`: override the game documents folder (default `<Documents>/My Games/Path of Exile 2`, where Documents is the OS folder, so OneDrive redirection is followed automatically).
 
 ## Tests
 - `pytest -m local` = tests needing a real game install; excluded from CI. Core tests use temp dirs.
