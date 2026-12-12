@@ -105,21 +105,19 @@ Research snapshot 2026-12-12 (PoE2 1.0.0). Tags: **[verified]** = read from down
 - POESESSID / legacy `character-window` endpoints: GGG staff say sharing session IDs breaks the ToS and direct people to OAuth (https://www.pathofexile.com/forum/view-thread/3328601) [search]. Whether `character-window/get-items?realm=poe2` still works is [unverified]. Avoid it.
 
 ## 6. Client.txt
+Checked 2026-12-12 against a real Steam 1.0 log (Derek's PC; ~2 sessions, acts 1–2). **[verified-log]** = seen in that log.
 - Paths:
-  - Steam: `C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2\logs\Client.txt` (some posts say `LatestClient.txt`) [search]
+  - Steam: `<library>\steamapps\common\Path of Exile 2\logs\` holds **both** `Client.txt` (cumulative across launches) and `LatestClient.txt` (current launch only; starts with `***** LOG FILE OPENING *****`). Libraries are listed in `<Steam>\steamapps\libraryfolders.vdf`; PoE2 is app id `2694490` (`appmanifest_2694490.acf`). Steam path is in `HKCU\Software\Valve\Steam\SteamPath`. [verified-log]
   - Standalone: `C:\Program Files (x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt` [unverified]
-- Line format: `YYYY/MM/DD HH:MM:SS <ms-tick> <hex> [LEVEL Client <pid>] <msg>`. Example: `2025/11/11 17:31:31 10805000 1186a8e1 [DEBUG Client 23728] Generating level 20 area "HideoutTemplarLab" with seed 1` [search]. Use `Generating level N area "<AreaId>"` for zone ID and area level (e.g. `G2_4_1`).
-- Other events, from PoE1 regexes in npm `poe-log-monitor` 1.2.6. PoE2 carry-over is plausible but [unverified]:
-  - `[INFO Client N] : You have entered <Area>.`
-  - `: <Name> (<Class>) is now level <N>`
-  - `: <Name> has been slain.`
-  - `@From <name>: msg` / `@To <name>: msg` (whispers)
-  - `: <Name> has joined the area.`
-  - `: Trade accepted|cancelled`
-  - `: You have died N times.`
-  - `Connecting to instance server at <ip>`
-  - `#`/`$`/`%`/`&` channel-prefixed chat
-- PoE2 also logs `[SCENE] Set Source [<Area Name>]` lines [unverified]. Verify all of these against a real log.
+- Line format: `YYYY/MM/DD HH:MM:SS <ms-tick> <hex> [LEVEL Client <pid>] <msg>`, LEVEL ∈ `DEBUG|INFO|CRIT|…`. [verified-log]
+- Events:
+  - Zone + area level: `[DEBUG Client N] Generating level 16 area "G2_1" with seed 2150119165`; towns/hideouts use seed 1 (e.g. `"G2_town"`). One per zone load; paired with `Connecting to instance server at <ip>` (same counts). [verified-log]
+  - `[INFO Client N] [SCENE] Set Source [<value>]`: frequent (~5 per zone); value is often `(unknown)` / `(null)`, so it is not a reliable zone-name source. [verified-log]
+  - Level up: `[INFO Client N] : <Name> (<Class>) is now level <N>` (class name e.g. `Sorceress`). [verified-log]
+  - Death: `: <Name> has been slain.` [verified-log]
+  - `: You have entered <Area>.` — **absent** in PoE2 1.0 (0 occurrences across all zone changes). Use `Generating level … area` instead. [verified-log]
+  - Not yet checked (no occurrences inspected; chat lines deliberately not read): whispers `@From/@To`, `has joined the area`, `Trade accepted|cancelled`, `You have died N times` (PoE1 regexes from npm `poe-log-monitor` 1.2.6). [unverified]
+- Area ids are internal (`G2_1`, `G2_town`); a display-name map needs game data (e.g. RePoE `world_areas`). [unverified source]
 
 ## 7. Path of Building PoE2
 - Share code [verified, ImportTab.lua]: `base64(Deflate(xml)):gsub("+","-"):gsub("/","_")`, i.e. URL-safe base64 of zlib-deflated build XML. Decoding reverses this with Inflate. The licence is MIT-style (LICENSE.md, © 2016 David Gowor).

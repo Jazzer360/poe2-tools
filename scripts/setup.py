@@ -2,7 +2,10 @@
 # requires-python = ">=3.13"
 # dependencies = []
 # ///
-"""One-time/refresh setup: install backend and frontend dependencies. Run: uv run scripts/setup.py (or python scripts/setup.py)"""
+"""One-time/refresh setup: install backend and frontend dependencies.
+
+Run: uv run scripts/setup.py (or python scripts/setup.py).
+"""
 
 import os
 import shutil

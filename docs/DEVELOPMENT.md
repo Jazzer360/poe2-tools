@@ -6,7 +6,8 @@ Prereqs: [uv](https://docs.astral.sh/uv/) (it installs/manages Python 3.13; a sy
 |---|---|
 | Setup (install locked deps) | `uv run scripts/setup.py` |
 | Full check (= CI) | `uv run scripts/check.py` |
-| Run app (serves built UI + API on http://127.0.0.1:8765) | `cd frontend && npm run build`, then `cd backend && uv run poe2-tools serve` |
+| Run app (one click: setup if missing, rebuild UI if stale, serve on http://127.0.0.1:8765, open browser) | `uv run scripts/start.py` |
+| Run server only (UI must be built) | `cd backend && uv run poe2-tools serve` |
 | Frontend dev server (hot reload, proxies /api to :8765) | backend `uv run poe2-tools serve` + `cd frontend && npm run dev` |
 | MCP server (stdio) | `cd backend && uv run poe2-tools-mcp` — auto-registered for Claude Code via `.mcp.json`. Run setup first: on a fresh clone the first `uv run` builds the venv and Claude Code's 30 s connect timeout expires (reconnect via `/mcp`). |
 

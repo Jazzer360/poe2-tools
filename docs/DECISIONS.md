@@ -26,6 +26,15 @@ DPS/defence calculation is PoB's job. For Claude coaching, pair our MCP server w
 ## 2026-12-12 — Character data: PoB/PoB-code import first; own OAuth later only if approved
 Official API (`/character/poe2/<name>`, OAuth PKCE public client) returns equipment, passives, skills+supports. Registering a client needs manual GGG approval (email; may be closed; LLM-written applications rejected). Do not reuse another tool's client_id or POESESSID (ToS). Path: user exports a PoB code (PoB has its own OAuth import) → paste/drop into the toolkit. Reopen if Derek gets an OAuth client approved.
 
+## 2026-12-12 — Derek: no PoB, Steam client
+Asked before M2. Derek doesn't use Path of Building; he plays on Steam (install `C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2`).
+- Character import: PoB-code import stays (guides publish PoB codes and poe.ninja exports them), but it is not how *his* character gets in. Primary route for his own character becomes poe.ninja's public character page (no install, public data), verify it covers PoE2 1.0 characters before building on it; fallback is marking owned nodes in the tree UI. Replaces the "PoB/PoB-code import first" plan for his own character.
+- PoB-backed calc (juddisjudd/pob-mcp) needs a PoB checkout even if he never opens PoB; still the calc route (M4), but lower priority.
+- Client.txt: default to the Steam path, found via Steam's `libraryfolders.vdf` + app id 2694490 (libraries can be on other drives); `POE2_LOG_FILE` override. Tail `Client.txt` (cumulative) not `LatestClient.txt` (current session only, recreated per launch).
+
+## 2026-12-12 — Run via `uv run scripts/…`, one-click launcher
+A uv-only Windows install has no `python` on PATH. Scripts carry inline metadata and run as `uv run scripts/x.py`; CI runs the same. `scripts/start.py` is the app launcher (setup if missing, rebuild stale UI, serve, open browser) so playing doesn't need a terminal. Replaces: `python scripts/…` and the manual build-then-serve steps.
+
 ## 2026-12-12 — Coaching = Claude Code skill + MCP, no API calls from the app
 Derek runs Claude Code (subscription) in this repo; `.mcp.json` registers our server; a repo skill (`.claude/skills/poe2-coach`) carries the workflow: load build context, ask about the problem, propose tree/gem/gear changes, optionally write `.build`/filter changes. No Anthropic API key, no per-call cost.
 

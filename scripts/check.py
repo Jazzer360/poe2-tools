@@ -2,7 +2,10 @@
 # requires-python = ">=3.13"
 # dependencies = []
 # ///
-"""Full check (what CI runs): lint, format check, type check, tests, build. Run: uv run scripts/check.py (or python scripts/check.py)"""
+"""Full check (what CI runs): lint, format check, type check, tests, build.
+
+Run: uv run scripts/check.py (or python scripts/check.py).
+"""
 
 import os
 import shutil
@@ -17,8 +20,8 @@ BACKEND = REPO_ROOT / "backend"
 FRONTEND = REPO_ROOT / "frontend"
 
 STEPS: list[tuple[list[str], Path]] = [
-    (["uv", "run", "--locked", "ruff", "format", "--check", "."], BACKEND),
-    (["uv", "run", "--locked", "ruff", "check", "."], BACKEND),
+    (["uv", "run", "--locked", "ruff", "format", "--check", ".", "../scripts"], BACKEND),
+    (["uv", "run", "--locked", "ruff", "check", ".", "../scripts"], BACKEND),
     (["uv", "run", "--locked", "pyright"], BACKEND),
     (["uv", "run", "--locked", "pytest", "-m", "not local"], BACKEND),
     (["npm", "run", "gen:api"], FRONTEND),

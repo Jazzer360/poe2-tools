@@ -12,11 +12,9 @@ Status: loot filter manager works; builds/gems/coaching in progress. Roadmap: [d
 Requires [uv](https://docs.astral.sh/uv/) and Node 22.
 
 ```
-uv run scripts/setup.py
-cd frontend && npm run build
-cd ../backend && uv run poe2-tools serve
+uv run scripts/start.py
 ```
-Open http://127.0.0.1:8765. The game folder is found via the OS Documents folder (OneDrive redirection included); set `POE2_DOCUMENTS_DIR` to override.
+First run installs dependencies and builds the UI; every run rebuilds the UI only if it changed, starts the server and opens http://127.0.0.1:8765. Close the window to stop. On Windows, a desktop shortcut can run the same command (`uv.exe` with arguments `run "<repo>\scripts\start.py"`). The game folder is found via the OS Documents folder (OneDrive redirection included); set `POE2_DOCUMENTS_DIR` to override.
 
 In game: Options > Game > Item Filter > select `PoE2Tools`, and press the refresh button after each write.
 
