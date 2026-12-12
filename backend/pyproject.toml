@@ -1,0 +1,50 @@
+[project]
+name = "poe2-tools"
+version = "0.1.0"
+description = "Local Path of Exile 2 toolkit: loot filter editor, build tools and MCP server"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.0",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+poe2-tools = "poe2_tools.cli:main"
+poe2-tools-mcp = "poe2_tools.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "ANN", "N", "SIM", "RUF", "PL", "PT", "C4", "RET"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["local: needs the real game install (excluded in CI)"]
