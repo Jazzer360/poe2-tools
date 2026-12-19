@@ -15,7 +15,7 @@
     "gen:api": "uv run --directory ../backend poe2-tools openapi ../frontend/openapi.json && openapi-typescript openapi.json -o src/api-schema.ts && prettier --write src/api-schema.ts"
   },
   "dependencies": {
-    "lucide-react": "^1.91.0",
+    "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
